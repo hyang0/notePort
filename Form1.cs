@@ -126,6 +126,14 @@ public partial class Form1 : Form
         btnSaveNote.Enabled = _hasChanges;
     }
 
+    private void MenuCopy_Click(object? sender, EventArgs e)
+    {
+        if (dgvPorts.CurrentCell != null && dgvPorts.CurrentCell.Value != null)
+        {
+            Clipboard.SetText(dgvPorts.CurrentCell.Value.ToString() ?? string.Empty);
+        }
+    }
+
     protected override void OnFormClosing(FormClosingEventArgs e)
     {
         if (_hasChanges)

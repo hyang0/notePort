@@ -14,6 +14,8 @@ partial class Form1
     private System.Windows.Forms.DataGridViewTextBoxColumn colProcessName;
     private System.Windows.Forms.DataGridViewTextBoxColumn colProcessPath;
     private System.Windows.Forms.DataGridViewTextBoxColumn colNote;
+    private System.Windows.Forms.ContextMenuStrip contextMenuStrip;
+    private System.Windows.Forms.ToolStripMenuItem menuCopy;
 
     protected override void Dispose(bool disposing)
     {
@@ -37,7 +39,10 @@ partial class Form1
         colProcessName = new System.Windows.Forms.DataGridViewTextBoxColumn();
         colProcessPath = new System.Windows.Forms.DataGridViewTextBoxColumn();
         colNote = new System.Windows.Forms.DataGridViewTextBoxColumn();
+        contextMenuStrip = new System.Windows.Forms.ContextMenuStrip();
+        menuCopy = new System.Windows.Forms.ToolStripMenuItem();
         ((System.ComponentModel.ISupportInitialize)dgvPorts).BeginInit();
+        contextMenuStrip.SuspendLayout();
         toolStrip1.SuspendLayout();
         SuspendLayout();
         
@@ -63,6 +68,15 @@ partial class Form1
         btnSaveNote.Text = "保存备注";
         btnSaveNote.Click += BtnSaveNote_Click;
         
+        contextMenuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { menuCopy });
+        contextMenuStrip.Name = "contextMenuStrip";
+        contextMenuStrip.Size = new System.Drawing.Size(100, 26);
+        
+        menuCopy.Name = "menuCopy";
+        menuCopy.Size = new System.Drawing.Size(99, 22);
+        menuCopy.Text = "复制";
+        menuCopy.Click += MenuCopy_Click;
+        
         dgvPorts.AllowUserToAddRows = false;
         dgvPorts.AllowUserToDeleteRows = false;
         dgvPorts.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
@@ -78,6 +92,7 @@ partial class Form1
         dgvPorts.RowHeadersWidth = 51;
         dgvPorts.Size = new System.Drawing.Size(900, 422);
         dgvPorts.TabIndex = 1;
+        dgvPorts.ContextMenuStrip = contextMenuStrip;
         dgvPorts.CellBeginEdit += DgvPorts_CellBeginEdit;
         dgvPorts.CellEndEdit += DgvPorts_CellEndEdit;
         
@@ -145,6 +160,7 @@ partial class Form1
         Text = "端口备注管理";
         Load += Form1_Load;
         ((System.ComponentModel.ISupportInitialize)dgvPorts).EndInit();
+        contextMenuStrip.ResumeLayout(false);
         toolStrip1.ResumeLayout(false);
         toolStrip1.PerformLayout();
         ResumeLayout(false);
