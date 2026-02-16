@@ -86,6 +86,7 @@ partial class Form1
         colPort.MinimumWidth = 80;
         colPort.Name = "colPort";
         colPort.ReadOnly = true;
+        colPort.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
         colPort.Width = 80;
         
         colProtocol.DataPropertyName = "Protocol";
@@ -93,6 +94,7 @@ partial class Form1
         colProtocol.MinimumWidth = 60;
         colProtocol.Name = "colProtocol";
         colProtocol.ReadOnly = true;
+        colProtocol.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
         colProtocol.Width = 60;
         
         colLocalAddress.DataPropertyName = "LocalAddress";
@@ -100,6 +102,7 @@ partial class Form1
         colLocalAddress.MinimumWidth = 100;
         colLocalAddress.Name = "colLocalAddress";
         colLocalAddress.ReadOnly = true;
+        colLocalAddress.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
         colLocalAddress.Width = 100;
         
         colProcessId.DataPropertyName = "ProcessId";
@@ -107,6 +110,7 @@ partial class Form1
         colProcessId.MinimumWidth = 80;
         colProcessId.Name = "colProcessId";
         colProcessId.ReadOnly = true;
+        colProcessId.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
         colProcessId.Width = 80;
         
         colProcessName.DataPropertyName = "ProcessName";
@@ -114,6 +118,7 @@ partial class Form1
         colProcessName.MinimumWidth = 120;
         colProcessName.Name = "colProcessName";
         colProcessName.ReadOnly = true;
+        colProcessName.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
         colProcessName.Width = 120;
         
         colProcessPath.DataPropertyName = "ProcessPath";
@@ -121,12 +126,14 @@ partial class Form1
         colProcessPath.MinimumWidth = 200;
         colProcessPath.Name = "colProcessPath";
         colProcessPath.ReadOnly = true;
+        colProcessPath.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
         colProcessPath.Width = 200;
         
         colNote.DataPropertyName = "Note";
         colNote.HeaderText = "备注";
         colNote.MinimumWidth = 150;
         colNote.Name = "colNote";
+        colNote.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
         colNote.Width = 150;
         
         AutoScaleDimensions = new System.Drawing.SizeF(7F, 17F);

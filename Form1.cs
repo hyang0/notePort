@@ -6,7 +6,7 @@ public partial class Form1 : Form
 {
     private readonly PortService _portService;
     private readonly IniFile _iniFile;
-    private List<PortInfo> _portInfos = new();
+    private SortableBindingList<PortInfo> _portInfos = new();
     private Dictionary<int, string> _notes = new();
     private bool _hasChanges;
     private string _oldNoteValue = string.Empty;
@@ -26,9 +26,9 @@ public partial class Form1 : Form
     private void LoadData()
     {
         _notes = _iniFile.GetAllNotes();
-        _portInfos = _portService.GetListeningPorts();
+        var ports = _portService.GetListeningPorts();
 
-        foreach (var portInfo in _portInfos)
+        foreach (var portInfo in ports)
         {
             if (_notes.TryGetValue(portInfo.Port, out var note))
             {
@@ -36,7 +36,8 @@ public partial class Form1 : Form
             }
         }
 
-        dgvPorts.DataSource = new BindingSource(_portInfos, string.Empty);
+        _portInfos = new SortableBindingList<PortInfo>(ports);
+        dgvPorts.DataSource = _portInfos;
         _hasChanges = false;
         UpdateSaveButtonState();
     }
@@ -97,7 +98,7 @@ public partial class Form1 : Form
     {
         try
         {
-            foreach (var portInfo in _portInfos)
+            foreach (var portInfo in _portInfos.ToList())
             {
                 if (!string.IsNullOrEmpty(portInfo.Note))
                 {
