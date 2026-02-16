@@ -15,7 +15,8 @@ public partial class Form1 : Form
     {
         InitializeComponent();
         _portService = new PortService();
-        _iniFile = new IniFile(Path.Combine(Application.StartupPath, "PortNotes.ini"));
+        var userPath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        _iniFile = new IniFile(Path.Combine(userPath, ".noteport.ini"));
     }
 
     private void Form1_Load(object? sender, EventArgs e)
